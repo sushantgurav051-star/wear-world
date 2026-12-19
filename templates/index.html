@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>KLE BCA Khanapur</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0b3d91;
+            --accent: #ff9f1c;
+            --dark: #071a3d;
+            --light: #f4f7fc;
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--light);
+            overflow-x: hidden
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(7, 26, 61, .85);
+            backdrop-filter: blur(10px);
+            transition: .3s
+        }
+
+        .navbar-brand span {
+            color: var(--accent)
+        }
+
+        .nav-link {
+            color: #fff !important;
+            position: relative
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: 2px;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: .3s
+        }
+
+        .nav-link:hover::after {
+            width: 100%
+        }
+
+        /* Hero with 3D */
+        .hero {
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--dark), var(--primary) 60%, #1b6ca8);
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            perspective: 1000px;
+        }
+
+        .hero h1 {
+            font-weight: 800;
+            font-size: clamp(2.2rem, 5vw, 4rem)
+        }
+
+        .hero h1 span {
+            color: var(--accent)
+        }
+
+        .typing {
+            border-right: 3px solid var(--accent);
+            padding-right: 4px;
+            animation: blink .8s infinite
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent
+            }
+        }
+
+        /* Floating 3D cubes */
+        .cube-scene {
+            width: 220px;
+            height: 220px;
+            perspective: 800px;
+            margin: auto
+        }
+
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: spin 14s linear infinite;
+        }
+
+        .cube div {
+            position: absolute;
+            width: 220px;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, .5);
+            background: rgba(255, 255, 255, .08);
+            backdrop-filter: blur(4px);
+            box-shadow: inset 0 0 30px rgba(255, 159, 28, .3);
+        }
+
+        .cube .f {
+            transform: translateZ(110px)
+        }
+
+        .cube .b {
+            transform: rotateY(180deg) translateZ(110px)
+        }
+
+        .cube .r {
+            transform: rotateY(90deg) translateZ(110px)
+        }
+
+        .cube .l {
+            transform: rotateY(-90deg) translateZ(110px)
+        }
+
+        .cube .t {
+            transform: rotateX(90deg) translateZ(110px)
+        }
+
+        .cube .bt {
+            transform: rotateX(-90deg) translateZ(110px)
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotateX(-20deg) rotateY(0)
+            }
+
+            to {
+                transform: rotateX(-20deg) rotateY(360deg)
+            }
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .07);
+            animation: float 10s ease-in-out infinite
+        }
+
+        .bubble:nth-child(1) {
+            width: 120px;
+            height: 120px;
+            top: 10%;
+            left: 5%
+        }
+
+        .bubble:nth-child(2) {
+            width: 80px;
+            height: 80px;
+            top: 70%;
+            left: 15%;
+            animation-delay: 2s
+        }
+
+        .bubble:nth-child(3) {
+            width: 160px;
+            height: 160px;
+            top: 60%;
+            right: 8%;
+            animation-delay: 4s
+        }
+
+        .bubble:nth-child(4) {
+            width: 60px;
+            height: 60px;
+            top: 15%;
+            right: 20%;
+            animation-delay: 1s
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) scale(1)
+            }
+
+            50% {
+                transform: translateY(-40px) scale(1.1)
+            }
+        }
+
+        .btn-accent {
+            background: var(--accent);
+            color: #000;
+            font-weight: 600;
+            border: none;
+            transition: .3s;
+            box-shadow: 0 6px 0 #c97800
+        }
+
+        .btn-accent:hover {
+            transform: translateY(3px);
+            box-shadow: 0 3px 0 #c97800
+        }
+
+        .btn-accent:active {
+            transform: translateY(6px);
+            box-shadow: none
+        }
+
+        /* Sections */
+        section {
+            padding: 90px 0
+        }
+
+        .section-title {
+            font-weight: 800;
+            color: var(--dark);
+            position: relative;
+            display: inline-block;
+            margin-bottom: 50px
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -12px;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 4px
+        }
+
+        /* 3D tilt cards */
+        .tilt-wrap {
+            perspective: 1000px
+        }
+
+        .tilt-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 30px;
+            height: 100%;
+            transform-style: preserve-3d;
+            transition: transform .15s ease-out, box-shadow .3s;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .08);
+            border: none;
+        }
+
+        .tilt-card:hover {
+            box-shadow: 0 25px 50px rgba(11, 61, 145, .25)
+        }
+
+        .tilt-card .icon {
+            font-size: 2.8rem;
+            color: var(--primary);
+            transform: translateZ(50px);
+            display: inline-block;
+        }
+
+        .tilt-card h5 {
+            transform: translateZ(35px);
+            font-weight: 700
+        }
+
+        .tilt-card p {
+            transform: translateZ(20px);
+            margin: 0;
+            color: #555
+        }
+
+        /* Stats */
+        .stats {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: #fff
+        }
+
+        .stat h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--accent)
+        }
+
+        /* Flip cards */
+        .flip {
+            perspective: 1000px;
+            height: 260px
+        }
+
+        .flip-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform .8s;
+            transform-style: preserve-3d
+        }
+
+        .flip:hover .flip-inner {
+            transform: rotateY(180deg)
+        }
+
+        .flip-face {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+        }
+
+        .flip-front {
+            background: #fff
+        }
+
+        .flip-front i {
+            font-size: 3rem;
+            color: var(--primary)
+        }
+
+        .flip-back {
+            background: linear-gradient(135deg, var(--primary), #1b6ca8);
+            color: #fff;
+            transform: rotateY(180deg)
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px) rotateX(15deg);
+            transition: all .9s cubic-bezier(.2, .8, .2, 1)
+        }
+
+        .reveal.show {
+            opacity: 1;
+            transform: none
+        }
+
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-80px);
+            transition: all .9s
+        }
+
+        .reveal-left.show {
+            opacity: 1;
+            transform: none
+        }
+
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(80px);
+            transition: all .9s
+        }
+
+        .reveal-right.show {
+            opacity: 1;
+            transform: none
+        }
+
+        /* Contact */
+        .contact-box {
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, .1);
+            padding: 35px
+        }
+
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 .2rem rgba(11, 61, 145, .2)
+        }
+
+        footer {
+            background: var(--dark);
+            color: #cfd8ee;
+            padding: 30px 0
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none
+        }
+
+        #topBtn {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            display: none;
+            z-index: 99;
+            border-radius: 50%;
+            width: 48px;
+            height: 48px
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand text-white fw-bold" href="#home"><i class="bi bi-mortarboard-fill text-warning"></i>
+                KLE <span>BCA</span></a>
+            <button class="navbar-toggler bg-light" data-bs-toggle="collapse" data-bs-target="#menu"><span
+                    class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#course">Course</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#facilities">Facilities</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero" id="home">
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="bubble"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7 mb-5 mb-lg-0">
+                    <p class="text-warning fw-semibold mb-2">Welcome to</p>
+                    <h1>KLE <span>BCA</span> College,<br>Khanapur</h1>
+                    <h4 class="mt-3"><span class="typing" id="typing"></span></h4>
+                    <p class="lead mt-3 opacity-75">Empowering students with strong computing foundations, practical
+                        skills and career-ready confidence.</p>
+                    <a href="#course" class="btn btn-accent btn-lg mt-3 me-2">Explore Course</a>
+                    <a href="#contact" class="btn btn-outline-light btn-lg mt-3">Contact Us</a>
+                </div>
+                <div class="col-lg-5">
+                    <div class="cube-scene" id="scene">
+                        <div class="cube">
+                            <div class="f">&lt;/&gt; Code</div>
+                            <div class="b">Data</div>
+                            <div class="r">Web</div>
+                            <div class="l">AI</div>
+                            <div class="t">Cloud</div>
+                            <div class="bt">Apps</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ABOUT -->
+    <section id="about">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title reveal">About Us</h2>
+            </div>
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6 reveal-left">
+                    <h3 class="fw-bold">Shaping Future IT Professionals</h3>
+                    <p class="text-muted">KLE BCA Khanapur offers a quality Bachelor of Computer Applications programme
+                        designed to bridge classroom learning with industry needs. Our dedicated faculty, modern labs
+                        and student-focused approach help learners build a successful career in technology.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Experienced and
+                            supportive faculty</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Hands-on practical
+                            learning</li>
+                        <li class="mb-2"><i class="bi bi-check-circle-fill text-success me-2"></i>Placement and skill
+                            development support</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6 reveal-right tilt-wrap">
+                    <div class="tilt-card text-center"
+                        style="background:linear-gradient(135deg,#0b3d91,#1b6ca8);color:#fff">
+                        <i class="bi bi-quote icon text-warning"></i>
+                        <h5>Our Vision</h5>
+                        <p class="text-white-50">To nurture skilled, ethical and innovative computing professionals who
+                            contribute to society and the digital world.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="stats">
+        <div class="container">
+            <div class="row text-center g-4">
+                <div class="col-6 col-md-3 stat reveal">
+                    <h2 class="counter" data-target="3">0</h2>
+                    <p>Years Programme</p>
+                </div>
+                <div class="col-6 col-md-3 stat reveal">
+                    <h2 class="counter" data-target="500">0</h2>
+                    <p>Students</p>
+                </div>
+                <div class="col-6 col-md-3 stat reveal">
+                    <h2 class="counter" data-target="25">0</h2>
+                    <p>Faculty &amp; Staff</p>
+                </div>
+                <div class="col-6 col-md-3 stat reveal">
+                    <h2 class="counter" data-target="95">0</h2>
+                    <p>% Results</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSE -->
+    <section id="course">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title reveal">BCA Programme Highlights</h2>
+            </div>
+            <div class="row g-4 tilt-wrap">
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="tilt-card"><i class="bi bi-code-slash icon"></i>
+                        <h5 class="mt-3">Programming</h5>
+                        <p>C, C++, Java, Python and problem solving skills.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="tilt-card"><i class="bi bi-globe2 icon"></i>
+                        <h5 class="mt-3">Web Development</h5>
+                        <p>HTML, CSS, JavaScript, PHP and modern frameworks.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="tilt-card"><i class="bi bi-database icon"></i>
+                        <h5 class="mt-3">Database Systems</h5>
+                        <p>SQL, DBMS concepts and data management.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="tilt-card"><i class="bi bi-diagram-3 icon"></i>
+                        <h5 class="mt-3">Networking</h5>
+                        <p>Computer networks, security and operating systems.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="tilt-card"><i class="bi bi-phone icon"></i>
+                        <h5 class="mt-3">App Development</h5>
+                        <p>Mobile and software development fundamentals.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4 reveal">
+                    <div class="tilt-card"><i class="bi bi-briefcase icon"></i>
+                        <h5 class="mt-3">Career Skills</h5>
+                        <p>Communication, projects, internships and aptitude training.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FACILITIES (flip cards) -->
+    <section id="facilities" style="background:#fff">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title reveal">Our Facilities</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="flip">
+                        <div class="flip-inner">
+                            <div class="flip-face flip-front"><i class="bi bi-pc-display"></i>
+                                <h5 class="mt-3">Computer Labs</h5>
+                            </div>
+                            <div class="flip-face flip-back">
+                                <p>Modern systems with high-speed internet for practical sessions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="flip">
+                        <div class="flip-inner">
+                            <div class="flip-face flip-front"><i class="bi bi-book"></i>
+                                <h5 class="mt-3">Library</h5>
+                            </div>
+                            <div class="flip-face flip-back">
+                                <p>Wide collection of books, journals and digital resources.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="flip">
+                        <div class="flip-inner">
+                            <div class="flip-face flip-front"><i class="bi bi-trophy"></i>
+                                <h5 class="mt-3">Activities</h5>
+                            </div>
+                            <div class="flip-face flip-back">
+                                <p>Cultural, sports and technical events throughout the year.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal">
+                    <div class="flip">
+                        <div class="flip-inner">
+                            <div class="flip-face flip-front"><i class="bi bi-people"></i>
+                                <h5 class="mt-3">Mentoring</h5>
+                            </div>
+                            <div class="flip-face flip-back">
+                                <p>Personal guidance and career counselling for every student.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="container">
+            <div class="text-center">
+                <h2 class="section-title reveal">Contact Us</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-lg-5 reveal-left">
+                    <div class="contact-box h-100">
+                        <h5 class="fw-bold mb-4">Get in touch</h5>
+                        <p><i class="bi bi-geo-alt-fill text-primary me-2"></i>KLE BCA College, Khanapur, Belagavi
+                            District, Karnataka</p>
+                        <p><i class="bi bi-telephone-fill text-primary me-2"></i>+91 00000 00000</p>
+                        <p><i class="bi bi-envelope-fill text-primary me-2"></i>info@klebcakhanapur.edu</p>
+                        <div class="fs-4 mt-4">
+                            <i class="bi bi-facebook me-3 text-primary"></i><i
+                                class="bi bi-instagram me-3 text-danger"></i><i class="bi bi-youtube text-danger"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-7 reveal-right">
+                    <div class="contact-box">
+                        <div class="row g-3" id="contactForm">
+                            <div class="col-md-6"><input class="form-control" id="cName" placeholder="Your Name"></div>
+                            <div class="col-md-6"><input type="email" class="form-control" id="cEmail"
+                                    placeholder="Email"></div>
+                            <div class="col-12"><input class="form-control" placeholder="Subject"></div>
+                            <div class="col-12"><textarea class="form-control" rows="4"
+                                    placeholder="Message"></textarea></div>
+                            <div class="col-12"><button class="btn btn-accent px-4" onclick="sendMsg()">Send
+                                    Message</button></div>
+                            <div class="col-12">
+                                <div id="msgOk" class="alert alert-success d-none mb-0">Thank you! We will contact you
+                                    soon.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center">
+        <div class="container">
+            <p class="mb-1">&copy; <span id="yr"></span> KLE BCA Khanapur. All rights reserved.</p>
+            <small>Built with <a href="https://getbootstrap.com" target="_blank">Bootstrap</a></small>
+        </div>
+    </footer>
+
+    <button id="topBtn" class="btn btn-accent"><i class="bi bi-arrow-up"></i></button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Year
+        document.getElementById('yr').textContent = new Date().getFullYear();
+
+        // Typing effect
+        const words = ["Bachelor of Computer Applications", "Learn. Build. Succeed.", "Your Future in IT Starts Here"];
+        let w = 0, c = 0, del = false;
+        const el = document.getElementById('typing');
+        (function type() {
+            const word = words[w];
+            el.textContent = word.substring(0, c);
+            if (!del && c++ === word.length) { del = true; return setTimeout(type, 1500); }
+            if (del && c-- === 0) { del = false; w = (w + 1) % words.length; }
+            setTimeout(type, del ? 40 : 80);
+        })();
+
+        // Scroll reveal
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+                if (e.isIntersecting) {
+                    e.target.classList.add('show');
+                    if (e.target.querySelector('.counter')) runCounter(e.target.querySelector('.counter'));
+                    io.unobserve(e.target);
+                }
+            });
+        }, { threshold: .15 });
+        document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el => io.observe(el));
+
+        // Counters
+        function runCounter(el) {
+            const target = +el.dataset.target; let n = 0;
+            const step = Math.max(1, Math.ceil(target / 80));
+            const t = setInterval(() => {
+                n += step;
+                if (n >= target) { n = target; clearInterval(t); }
+                el.textContent = n + (target >= 500 ? "+" : "");
+            }, 25);
+        }
+
+        // 3D tilt effect on cards
+        document.querySelectorAll('.tilt-card').forEach(card => {
+            card.addEventListener('mousemove', e => {
+                const r = card.getBoundingClientRect();
+                const x = (e.clientX - r.left) / r.width - .5;
+                const y = (e.clientY - r.top) / r.height - .5;
+                card.style.transform = `rotateY(${x * 18}deg) rotateX(${-y * 18}deg) scale(1.03)`;
+            });
+            card.addEventListener('mouseleave', () => card.style.transform = '');
+        });
+
+        // Hero parallax on cube
+        const hero = document.querySelector('.hero'), scene = document.getElementById('scene');
+        hero.addEventListener('mousemove', e => {
+            const x = (e.clientX / innerWidth - .5) * 30;
+            const y = (e.clientY / innerHeight - .5) * 30;
+            scene.style.transform = `translate(${x}px,${y}px)`;
+        });
+
+        // Back to top + navbar shrink
+        const topBtn = document.getElementById('topBtn');
+        addEventListener('scroll', () => {
+            topBtn.style.display = scrollY > 400 ? 'block' : 'none';
+            document.querySelector('.navbar').style.padding = scrollY > 50 ? '.3rem 0' : '.8rem 0';
+        });
+        topBtn.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+
+        // Contact form demo
+        function sendMsg() {
+            const ok = document.getElementById('msgOk');
+            ok.classList.remove('d-none');
+            setTimeout(() => ok.classList.add('d-none'), 4000);
+        }
+    </script>
+</body>
+
+</html>
